@@ -5,9 +5,7 @@
 
 **SDP Assignment 5 | Variant 1**
 
----
-
-## Overview
+Overview
 
 This Java project demonstrates a **Smart Home Automation System** built using two powerful Design Patterns:
 
@@ -16,17 +14,15 @@ This Java project demonstrates a **Smart Home Automation System** built using tw
 
 The system manages multiple smart devices such as **Lights**, **Music System**, **Thermostat**, and **Security Camera**, providing both flexibility and simplicity.
 
----
+Design Patterns Used
 
-## Design Patterns Used
-
-### 1️⃣ Decorator Pattern
+1️⃣ Decorator Pattern
 
 > Attach additional responsibilities to an object dynamically.
 
 The Decorator Pattern allows adding new capabilities to devices without modifying their original classes. Users can "wrap" devices with one or more decorators at runtime.
 
-#### Implemented Decorators
+Implemented Decorators
 
 | Decorator Class | Description |
 |----------------|-------------|
@@ -34,7 +30,7 @@ The Decorator Pattern allows adding new capabilities to devices without modifyin
 | `EnergySavingDecorator` | Enables power optimization |
 | `RemoteAccessDecorator` | Allows remote (internet) control |
 
-#### Example Usage
+Example Usage
 
 Device smartLight = new EnergySavingDecorator(
 new VoiceControlDecorator(
@@ -42,12 +38,9 @@ new Light()
 )
 );
 
-
 ➡ Multiple decorators can be stacked in any order.
 
----
-
-### 2️⃣ Facade Pattern
+2️⃣ Facade Pattern
 
 > Provide a unified interface to a set of interfaces in a subsystem.
 
@@ -57,12 +50,10 @@ The Facade Pattern hides internal complexity and offers a simple interface for c
 - `activateNightMode()`
 - `leaveHome()`
 
-**Class:** `HomeAutomationFacade.java`  
+Class: `HomeAutomationFacade.java`  
 Handles coordination between all decorated devices.
 
----
-
-## System Components
+System Components
 
 | Component Type | Class Name | Responsibility |
 |---------------|------------|----------------|
@@ -78,18 +69,14 @@ Handles coordination between all decorated devices.
 | Facade | `HomeAutomationFacade` | Simplifies complex interactions |
 | Demo | `Main` | Runs the system and showcases modes |
 
----
-
-## Program Flow
+Program Flow
 
 1. Create base device objects.
 2. Wrap them with decorators dynamically.
 3. Pass decorated devices to `HomeAutomationFacade`.
 4. Call high-level methods to control the smart home.
 
----
-
-## Demonstration (Main Output)
+Demonstration (Main Output)
 
 === Smart Home Automation System ===
 
@@ -132,41 +119,29 @@ All devices secured. Have a safe trip!
 
 === Demo Complete ===
 
+Extensibility
 
-
----
-
-## Extensibility
-
-**To add a new device**, just create a new class:
-
+To add a new device, just create a new class:
 class SmartTV implements Device { ... }
 
-
-**To add a new decorator**, extend:
-
+To add a new decorator, extend:
 public class ScheduleDecorator extends DeviceDecorator { ... }
 
+No existing code needs modification.
 
-➡ No existing code needs modification.
+Key Concepts Explained
 
----
-
-## Key Concepts Explained
-
-### Why Decorator Pattern?
+Why Decorator Pattern?
 
 - Promotes the **Open/Closed Principle** — open for extension, closed for modification.
 - Enables runtime flexibility by combining decorators in any order.
 
-### Why Facade Pattern?
+Why Facade Pattern?
 
 - Simplifies complex subsystem usage.
 - Provides a clean, high-level interface (`homeSystem.startPartyMode();`).
 
----
-
-## How to Run
+How to Run
 
 1. Clone or download the repository.
 2. Open the project in **IntelliJ IDEA** or **VS Code**.
@@ -174,38 +149,31 @@ public class ScheduleDecorator extends DeviceDecorator { ... }
 
 4. Observe console output for device interactions and mode activations.
 
----
-
-## Project Structure
+Project Structure
 
 SmartHomeSystem/
 ├── devices/
-│ ├── Device.java
-│ ├── Light.java
-│ ├── MusicSystem.java
-│ ├── Thermostat.java
-│ └── SecurityCamera.java
+│   ├── Device.java
+│   ├── Light.java
+│   ├── MusicSystem.java
+│   ├── Thermostat.java
+│   └── SecurityCamera.java
 ├── decorators/
-│ ├── DeviceDecorator.java
-│ ├── VoiceControlDecorator.java
-│ ├── EnergySavingDecorator.java
-│ └── RemoteAccessDecorator.java
+│   ├── DeviceDecorator.java
+│   ├── VoiceControlDecorator.java
+│   ├── EnergySavingDecorator.java
+│   └── RemoteAccessDecorator.java
 ├── facade/
-│ └── HomeAutomationFacade.java
+│   └── HomeAutomationFacade.java
 └── Main.java
----
 
-## Conclusion
+Conclusion
 
 This project successfully demonstrates combining **Decorator** and **Facade** patterns to build a modular, extensible, and user-friendly Smart Home Automation System. It fully meets all assignment requirements while remaining simple and maintainable.
 
----
-
-## 👤 Author
+👤 Author
 
 **Amangeldinov Nurbol**  
 GitHub: [@nurbo323](https://github.com/nurbo323/Assignment-5.git)
-
----
 
 Made for SDP Course • Fall 2025
