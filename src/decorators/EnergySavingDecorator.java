@@ -3,6 +3,7 @@ package decorators;
 import devices.Device;
 
 public class EnergySavingDecorator extends DeviceDecorator {
+
     public EnergySavingDecorator(Device device) {
         super(device);
     }
@@ -14,6 +15,6 @@ public class EnergySavingDecorator extends DeviceDecorator {
     }
 
     private void optimizePower() {
-        System.out.println("   + Energy Saving mode enabled");
+        System.out.println("  + Energy Saving mode enabled for " + getDeviceName());
     }
 }

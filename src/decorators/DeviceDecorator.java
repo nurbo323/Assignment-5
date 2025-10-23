@@ -13,4 +13,9 @@ public abstract class DeviceDecorator implements Device {
     public void operate() {
         wrappedDevice.operate();
     }
+
+    @Override
+    public String getDeviceName() {
+        return wrappedDevice.getDeviceName();
+    }
 }

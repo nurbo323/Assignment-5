@@ -3,6 +3,7 @@ package decorators;
 import devices.Device;
 
 public class VoiceControlDecorator extends DeviceDecorator {
+
     public VoiceControlDecorator(Device device) {
         super(device);
     }
@@ -14,6 +15,6 @@ public class VoiceControlDecorator extends DeviceDecorator {
     }
 
     private void addVoiceControl() {
-        System.out.println("  + Voice Control activated");
+        System.out.println("  + Voice Control activated for " + getDeviceName());
     }
 }

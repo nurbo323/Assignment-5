@@ -1,7 +1,6 @@
 package facade;
 
 import devices.Device;
-import java.util.List;
 
 public class HomeAutomationFacade {
     private Device light;
@@ -21,23 +20,35 @@ public class HomeAutomationFacade {
         System.out.println("\n PARTY MODE ACTIVATED");
         light.operate();
         musicSystem.operate();
-        System.out.println("Party mode: Lights dimmed, music at high volume!\n");
+        System.out.println(" Party atmosphere ready! Lights set, music playing!");
+        System.out.println("\n");
     }
 
     public void activateNightMode() {
         System.out.println("\n NIGHT MODE ACTIVATED");
-        System.out.println(" Light: Turning OFF");
-        System.out.println(" Thermostat: Eco mode enabled");
+        System.out.println(" Turning off lights...");
+        System.out.println("🌡 Setting thermostat to eco mode...");
         securityCamera.operate();
-        System.out.println("Night mode: All set for sleep!\n");
+        System.out.println(" Good night! Security active, sleep well!");
+        System.out.println("\n");
     }
 
     public void leaveHome() {
         System.out.println("\n LEAVING HOME MODE");
-        System.out.println(" Light: Turning OFF");
-        System.out.println(" Music System: Stopped");
-        System.out.println("️ Thermostat: Turning OFF");
+        System.out.println(" Turning off all lights...");
+        System.out.println(" Stopping music...");
+        System.out.println("🌡 Setting thermostat to away mode...");
         securityCamera.operate();
-        System.out.println("All devices secured. Have a safe trip!\n");
+        System.out.println(" All secured! Have a safe trip!");
+        System.out.println("\n");
+    }
+
+    public void morningRoutine() {
+        System.out.println("\n☀ MORNING ROUTINE");
+        light.operate();
+        musicSystem.operate();
+        thermostat.operate();
+        System.out.println("Good morning! Everything ready for a great day!");
+        System.out.println("\n");
     }
 }

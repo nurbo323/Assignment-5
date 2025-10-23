@@ -1,46 +1,51 @@
 import devices.*;
 import decorators.*;
 import facade.HomeAutomationFacade;
+import adapters.OldLampAdapter;
+import legacy.OldLampSystem;
 
 public class Main {
     public static void main(String[] args) {
-        System.out.println("Smart Home Automation System \n");
+        // Factory Method
+        DeviceFactory lightFactory = new LightFactory();
+        Device factoryLight = lightFactory.createDevice();
+        factoryLight.operate();
 
-        // Создаём базовые устройства
-        Device light = new Light();
-        Device musicSystem = new MusicSystem();
-        Device thermostat = new Thermostat();
-        Device securityCamera = new SecurityCamera();
+        DeviceFactory musicFactory = new MusicSystemFactory();
+        Device factoryMusic = musicFactory.createDevice();
+        factoryMusic.operate();
 
-        System.out.println("Testing Basic Devices");
-        light.operate();
-        musicSystem.operate();
-        thermostat.operate();
-        securityCamera.operate();
-
-        // Добавляем декораторы
-        System.out.println("\n Testing Decorated Devices");
-        Device smartLight = new VoiceControlDecorator(
-                new EnergySavingDecorator(new Light()));
+        // Builder Pattern
+        Device smartLight = new SmartLight.Builder()
+                .setName("Bedroom Smart Light")
+                .setBrightness(60)
+                .setColor("Warm White")
+                .setDimmable(true)
+                .build();
         smartLight.operate();
 
-        Device smartMusic = new RemoteAccessDecorator(
-                new EnergySavingDecorator(new MusicSystem()));
-        smartMusic.operate();
+        // Decorator Pattern
+        Device decoratedLight = new VoiceControlDecorator(
+                new EnergySavingDecorator(smartLight)
+        );
+        decoratedLight.operate();
 
-        Device smartThermostat = new VoiceControlDecorator(new Thermostat());
-        Device smartCamera = new RemoteAccessDecorator(new SecurityCamera());
+        // Adapter Pattern
+        OldLampSystem legacyLamp = new OldLampSystem("Basement");
+        Device adaptedLamp = new OldLampAdapter(legacyLamp);
+        adaptedLamp.operate();
 
-        // Cоздаём Facade с декорированными устройствами
+        // Facade Pattern
+        Device thermostat = new ThermostatFactory().createDevice();
+        Device camera = new SecurityCameraFactory().createDevice();
+
         HomeAutomationFacade homeSystem = new HomeAutomationFacade(
-                smartLight, smartMusic, smartThermostat, smartCamera
+                decoratedLight, factoryMusic, thermostat, camera
         );
 
-        // Демонстрируем режимы
+        homeSystem.morningRoutine();
         homeSystem.startPartyMode();
         homeSystem.activateNightMode();
         homeSystem.leaveHome();
-
-        System.out.println("Demo Complete");
     }
 }
